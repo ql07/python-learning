@@ -14,9 +14,7 @@ def migrate(old_contacts):
         if not isinstance(value, str):
             new_contacts[key] = value
             continue
-        # TODO 1: 造一条新记录，四个字段， group 和 note 用默认值
         record = {"name":key, "phone":value, "group":"未分组", "note":""}
-        # TODO 2: 把 record 挂进 new_contacts，key 用编号
         new_contacts[str(number)] = record
         number = number + 1             # 发完一个号再发下一个
     return new_contacts
@@ -30,13 +28,12 @@ def load_contacts():
     try:
         with open(DATA_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
-            # ① 空字典直接放行（没有 value 可捞，不可能是旧格式）
             if not data:
                 return data
             has_old = any(isinstance(v, str) for v in data.values())
-            if has_old:  # ③ 是字符串 → 旧格式 → 转
+            if has_old:
                 data = migrate(data)
-            return data  # 无论转没转，都从这里出去
+            return data
 
 
     except FileNotFoundError:
